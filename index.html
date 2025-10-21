@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Coffee Cult Community ☕</title>
+  <style>
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: #fffaf3;
+      color: #2d2d2d;
+      margin: 0;
+      padding: 0;
+    }
+    header {
+      background-color: #f7d794;
+      padding: 1.5rem;
+      text-align: center;
+    }
+    h1 {
+      margin: 0;
+    }
+    .container {
+      max-width: 800px;
+      margin: 2rem auto;
+      padding: 1rem;
+    }
+    .post {
+      background: white;
+      border-radius: 12px;
+      padding: 1rem;
+      margin-bottom: 1rem;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+    }
+    .post h3 {
+      margin-top: 0;
+    }
+    .new-post {
+      background: #fff0d6;
+      padding: 1rem;
+      border-radius: 10px;
+      margin-bottom: 2rem;
+    }
+    input, textarea {
+      width: 100%;
+      padding: 0.5rem;
+      margin: 0.3rem 0;
+      border-radius: 6px;
+      border: 1px solid #ddd;
+    }
+    button {
+      background-color: #d4a373;
+      border: none;
+      padding: 0.7rem 1.2rem;
+      border-radius: 6px;
+      color: white;
+      cursor: pointer;
+    }
+    footer {
+      text-align: center;
+      padding: 1rem;
+      color: #777;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>☕ Join the Coffee Cult Community</h1>
+    <p>Share your brews, memes, and coffee wisdom!</p>
+  </header>
+
+  <div class="container">
+    <div class="new-post">
+      <h2>Start a Conversation</h2>
+      <input type="text" id="username" placeholder="Your name" />
+      <textarea id="message" rows="4" placeholder="Share your thoughts..."></textarea>
+      <button onclick="addPost()">Post</button>
+    </div>
+
+    <div id="posts"></div>
+  </div>
+
+  <footer>
+    Made with ❤️ and caffeine by the Coffee Cult
+  </footer>
+
+  <script>
+    function addPost() {
+      const username = document.getElementById('username').value || "Anonymous";
+      const message = document.getElementById('message').value;
+      if (!message.trim()) return alert('Please write something first!');
+      const postDiv = document.createElement('div');
+      postDiv.className = 'post';
+      postDiv.innerHTML = `<h3>${username}</h3><p>${message}</p>`;
+      document.getElementById('posts').prepend(postDiv);
+      document.getElementById('message').value = '';
+    }
+  </script>
+</body>
+</html>
